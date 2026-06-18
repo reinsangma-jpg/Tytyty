@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoMorph – Geography Department, Raha College</title>
+<meta name="author" content="Reinhard son Sangma">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;color:#fff;overflow-x:hidden;background:#0a0f1e;}
+::-webkit-scrollbar{width:7px;}::-webkit-scrollbar-track{background:#111827;}::-webkit-scrollbar-thumb{background:#4ade80;border-radius:4px;}
+.video-background{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(0.8);}
+#watermark-layer{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;overflow:hidden;}
+.watermark-text{position:absolute;font-size:13px;font-weight:600;color:rgba(255,255,255,0.08);letter-spacing:1px;white-space:nowrap;user-select:none;transform:rotate(-30deg);}
+.leaf{position:fixed;top:-10%;font-size:24px;user-select:none;animation:fall linear infinite;z-index:2;opacity:0.8;}
+@keyframes fall{0%{transform:translate(0,-10vh) rotate(0deg);}100%{transform:translate(20vw,110vh) rotate(360deg);}}
+.leaf:nth-child(1){left:10%;animation-duration:10s;}
+.leaf:nth-child(2){left:25%;animation-duration:12s;animation-delay:2s;font-size:28px;}
+.leaf:nth-child(3){left:40%;animation-duration:9s;animation-delay:4s;}
+.leaf:nth-child(4){left:60%;animation-duration:14s;animation-delay:1s;font-size:20px;}
+.leaf:nth-child(5){left:75%;animation-duration:11s;animation-delay:3s;}
+.leaf:nth-child(6){left:90%;animation-duration:13s;animation-delay:5s;font-size:30px;}
+#tree-container{position:fixed;bottom:0;left:-10px;z-index:1;pointer-events:none;opacity:0.6;}
+#hero-section{position:relative;height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 50px;z-index:10;position:relative;flex-wrap:wrap;gap:12px;}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;letter-spacing:1px;text-shadow:1px 1px 4px rgba(0,0,0,0.5);}
+.logo img{width:40px;height:40px;border-radius:50%;border:2px solid #4ade80;}
+nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.nav-links{display:flex;gap:18px;list-style:none;flex-wrap:wrap;}
+.nav-links li a{color:#fff;text-decoration:none;font-size:13px;font-weight:400;padding-bottom:4px;transition:color 0.3s;text-shadow:1px 1px 4px rgba(0,0,0,0.5);}
+.nav-links li a:hover{color:#4ade80;}
+.active-link{border-bottom:2px solid #4ade80;font-weight:600!important;}
+.login-btn{border:1px solid #fff;border-radius:25px;padding:8px 20px;color:#fff;text-decoration:none;font-size:13px;display:flex;align-items:center;gap:8px;transition:all 0.3s;backdrop-filter:blur(5px);background:rgba(0,0,0,0.2);cursor:pointer;font-family:'Montserrat',sans-serif;}
+.login-btn:hover{background:#fff;color:#000;}
+main.hero-main{flex-grow:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:10;text-shadow:2px 2px 10px rgba(0,0,0,0.6);}
+main.hero-main h1{font-size:4.5vw;font-weight:600;letter-spacing:10px;margin-bottom:16px;text-transform:uppercase;}
+main.hero-main h2{font-size:1.4vw;font-weight:400;letter-spacing:6px;color:#d1d5db;}
+.scroll-hint{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,0.5);font-size:12px;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+.content-section{position:relative;z-index:5;background:rgba(10,15,30,0.93);color:#e0e0e0;}
+.sec{padding:80px 40px;}
+.glass-card{background:rgba(255,255,255,0.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.13);border-radius:18px;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+.sec-heading{text-align:center;margin-bottom:48px;}
+.sec-heading h2{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,42px);font-weight:700;color:#fff;margin-bottom:10px;}
+.sec-heading .line{width:60px;height:3px;background:#4ade80;margin:0 auto 12px;border-radius:2px;}
+.sec-heading p{color:#9ca3af;max-width:560px;margin:0 auto;font-size:15px;}
+#main-nav-tabs{position:sticky;top:0;z-index:100;background:rgba(5,9,20,0.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;overflow-x:auto;gap:0;}
+#main-nav-tabs::-webkit-scrollbar{height:3px;}
+.tab-btn{flex-shrink:0;padding:14px 20px;background:none;border:none;color:#9ca3af;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:color 0.25s;border-bottom:3px solid transparent;white-space:nowrap;}
+.tab-btn:hover{color:#fff;}
+.tab-btn.active{color:#4ade80;border-bottom:3px solid #4ade80;}
+.page{display:none;}
+.page.active{display:block;}
+#toast-container{position:fixed;top:20px;right:20px;z-index:99999;}
+.toast{background:#1f2937;color:#fff;padding:13px 20px;border-radius:10px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,0.4);border-left:5px solid #4ade80;transform:translateX(130%);transition:transform 0.3s;display:flex;align-items:center;gap:10px;font-size:13px;}
+.toast.show{transform:translateX(0);}
+.toast.error{border-left-color:#ef4444;}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.78);backdrop-filter:blur(10px);z-index:10000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.modal-overlay.active{opacity:1;pointer-events:all;}
+.modal-box{background:#0f172a;border:1px solid rgba(255,255,255,0.15);border-radius:22px;padding:40px;width:90%;max-width:440px;position:relative;box-shadow:0 25px 60px rgba(0,0,0,0.7);transform:translateY(20px);transition:transform 0.3s;}
+.modal-overlay.active .modal-box{transform:translateY(0);}
+.modal-close{position:absolute;top:16px;right:20px;background:none;border:none;color:#9ca3af;font-size:20px;cursor:pointer;}
+.modal-close:hover{color:#ef4444;}
+.modal-input{width:100%;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#fff;font-family:'Montserrat',sans-serif;font-size:14px;margin-bottom:12px;outline:none;}
+.modal-input:focus{border-color:#4ade80;}
+.modal-input::placeholder{color:#6b7280;}
+.modal-box.wide{max-width:660px;max-height:82vh;overflow-y:auto;}
+.modal-box.wide::-webkit-scrollbar{width:5px;}
+.modal-box.wide::-webkit-scrollbar-thumb{background:#4ade80;border-radius:3px;}
+.btn-green{width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,#16a34a,#4ade80);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;transition:opacity 0.2s;}
+.btn-green:hover{opacity:0.88;}
+.btn-blue{width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,#1d4ed8,#60a5fa);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;transition:opacity 0.2s;margin-top:8px;}
+.btn-blue:hover{opacity:0.88;}
+.btn-red{width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,#991b1b,#ef4444);color:#fff;font-weight:700;font-size:15px;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;transition:opacity 0.2s;margin-top:8px;}
+.btn-red:hover{opacity:0.88;}
+#block-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.9);backdrop-filter:blur(14px);z-index:20000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.5s;}
+#block-overlay.active{opacity:1;pointer-events:all;}
+#block-overlay .gate-box{background:#0f172a;border:1px solid rgba(255,255,255,0.15);border-radius:24px;padding:44px 40px;width:90%;max-width:460px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,0.8);animation:popIn 0.4s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes popIn{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+.gate-tabs{display:flex;gap:10px;margin-bottom:20px;}
+.gate-tab{flex:1;padding:10px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#fff;font-family:'Montserrat',sans-serif;transition:background 0.2s;}
+.gate-tab.active{background:#16a34a;border-color:#4ade80;}
+.terms-check{display:flex;align-items:flex-start;gap:10px;text-align:left;margin:12px 0;font-size:12px;color:#9ca3af;}
+.terms-check input{margin-top:2px;accent-color:#4ade80;}
+.process-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:20px;transition:transform 0.3s,box-shadow 0.3s;}
+.process-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(74,222,128,0.2);}
+.process-card img{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:12px;}
+.quiz-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff;border-radius:10px;padding:14px 18px;font-family:'Montserrat',sans-serif;font-size:14px;cursor:pointer;width:100%;text-align:left;transition:background 0.2s;margin-bottom:6px;display:block;}
+.quiz-btn:hover{background:rgba(74,222,128,0.18);}
+.quiz-btn.correct{background:rgba(74,222,128,0.35)!important;border-color:#4ade80!important;}
+.quiz-btn.wrong{background:rgba(239,68,68,0.35)!important;border-color:#ef4444!important;}
+.star-rating{display:flex;gap:8px;justify-content:center;margin:12px 0;}
+.star-rating .star{font-size:34px;cursor:pointer;transition:transform 0.2s;color:#374151;}
+.star-rating .star.active{color:#fbbf24;}
+.star-rating .star:hover{transform:scale(1.2);}
+#ai-chat-messages{max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px 0;}
+#ai-chat-messages::-webkit-scrollbar{width:4px;}
+#ai-chat-messages::-webkit-scrollbar-thumb{background:#4ade80;border-radius:3px;}
+.ai-msg{padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.7;max-width:90%;}
+.ai-msg.user{background:rgba(74,222,128,0.18);border:1px solid rgba(74,222,128,0.3);align-self:flex-end;color:#fff;}
+.ai-msg.bot{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);align-self:flex-start;color:#d1d5db;}
+.ai-input-row{display:flex;gap:10px;margin-top:14px;}
+.ai-input-row input{flex:1;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#fff;font-family:'Montserrat',sans-serif;font-size:14px;outline:none;}
+.ai-input-row input:focus{border-color:#4ade80;}
+.ai-input-row button{padding:12px 18px;border-radius:10px;background:linear-gradient(135deg,#16a34a,#4ade80);border:none;color:#fff;cursor:pointer;font-size:16px;}
+.donation-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:28px;text-align:center;transition:transform 0.3s;}
+.donation-card:hover{transform:translateY(-4px);}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:13px;margin-bottom:6px;color:#9ca3af;}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#fff;font-family:'Montserrat',sans-serif;font-size:14px;outline:none;}
+.form-group input:focus,.form-group textarea:focus{border-color:#4ade80;}
+.form-group textarea{resize:vertical;min-height:110px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.assam-feat{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start;}
+.assam-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+#earth-container{width:100%;height:380px;border-radius:16px;overflow:hidden;}
+.gallery-grid{columns:2;gap:12px;}
+.gallery-grid img{width:100%;border-radius:10px;margin-bottom:12px;transition:opacity 0.3s,transform 0.3s;}
+.gallery-grid img:hover{opacity:0.88;transform:scale(1.02);}
+.user-avatar-btn{display:flex;align-items:center;gap:8px;background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.4);border-radius:25px;padding:8px 16px;color:#4ade80;font-size:13px;font-weight:600;cursor:pointer;font-family:'Montserrat',sans-serif;}
+.user-dropdown{position:absolute;right:0;top:calc(100% + 10px);background:#0f172a;border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:10px;min-width:180px;box-shadow:0 16px 40px rgba(0,0,0,0.6);display:none;z-index:500;}
+.user-menu{position:relative;}
+.user-menu:hover .user-dropdown{display:block;}
+.user-dropdown button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#d1d5db;font-size:13px;background:none;border:none;width:100%;cursor:pointer;font-family:'Montserrat',sans-serif;transition:background 0.2s;}
+.user-dropdown button:hover{background:rgba(255,255,255,0.08);color:#fff;}
+.user-dropdown button.danger:hover{background:rgba(239,68,68,0.15);color:#ef4444;}
+.terms-list{list-style:decimal;padding-left:20px;}
+.terms-list li{margin-bottom:10px;color:#cbd5e1;font-size:14px;line-height:1.7;}
+.dev-badge{display:inline-block;padding:4px 12px;border-radius:20px;background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.3);font-size:12px;color:#4ade80;margin:4px;}
+.dev-stat{background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center;}
+.dev-stat .val{font-size:22px;font-weight:700;color:#4ade80;}
+.dev-stat .lbl{font-size:11px;color:#9ca3af;margin-top:2px;}
+footer{background:#050911;border-top:1px solid rgba(255,255,255,0.07);padding:48px 40px 24px;position:relative;z-index:5;}
+.float-btns{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:14px;z-index:9000;}
+.float-btn{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,0.4);transition:transform 0.2s;text-decoration:none;color:#fff;border:none;cursor:pointer;}
+.float-btn:hover{transform:scale(1.12);}
+.float-wa{background:#25d366;}
+.float-tg{background:#0088cc;}
+.float-up{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2)!important;}
+.qa-item{border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;margin-bottom:12px;}
+.qa-q{padding:16px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px;background:rgba(255,255,255,0.05);}
+.qa-q:hover{background:rgba(74,222,128,0.1);}
+.qa-a{padding:0 20px;max-height:0;overflow:hidden;transition:max-height 0.35s,padding 0.35s;color:#9ca3af;font-size:13px;line-height:1.8;}
+.qa-item.open .qa-a{max-height:400px;padding:14px 20px;}
+.qa-item.open .qa-chevron{transform:rotate(180deg);}
+.qa-chevron{transition:transform 0.3s;flex-shrink:0;}
+#greeting-box{background:linear-gradient(135deg,rgba(22,163,74,0.18),rgba(59,130,246,0.1));border:1px solid rgba(74,222,128,0.25);border-radius:16px;padding:28px;text-align:center;min-height:100px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;}
+#greeting-text{font-size:18px;font-weight:600;color:#fff;transition:opacity 0.5s;line-height:1.5;}
+.video-embed-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;}
+.video-embed-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:16px;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.03);}}
+@media(max-width:768px){
+  .sec{padding:60px 20px;}
+  header{padding:18px 20px;}
+  .nav-links{display:none;}
+  main.hero-main h1{font-size:7vw;letter-spacing:4px;}
+  main.hero-main h2{font-size:3.5vw;}
+  .form-grid{grid-template-columns:1fr;}
+  .gallery-grid{columns:2;}
+}
+@media(min-width:768px){.gallery-grid{columns:4;}}
+</style>
+</head>
+<body>
+<div id="watermark-layer"></div>
+<div class="leaf">🍃</div><div class="leaf">🌿</div><div class="leaf">🍃</div>
+<div class="leaf">🌿</div><div class="leaf">🍃</div><div class="leaf">🌿</div>
+<div id="tree-container">
+<svg width="180" height="340" viewBox="0 0 180 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="78" y="200" width="24" height="140" rx="8" fill="#5d3a1a"/>
+<rect x="84" y="220" width="8" height="120" rx="4" fill="#7a4f2b" opacity="0.5"/>
+<line x1="90" y1="230" x2="40" y2="170" stroke="#5d3a1a" stroke-width="10" stroke-linecap="round"/>
+<line x1="90" y1="210" x2="140" y2="150" stroke="#5d3a1a" stroke-width="10" stroke-linecap="round"/>
+<line x1="90" y1="250" x2="30" y2="210" stroke="#5d3a1a" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="90" cy="130" rx="70" ry="80" fill="#166534" opacity="0.85"/>
+<ellipse cx="90" cy="90" rx="55" ry="65" fill="#15803d" opacity="0.9"/>
+<ellipse cx="90" cy="55" rx="40" ry="52" fill="#16a34a" opacity="0.95"/>
+<ellipse cx="90" cy="28" rx="28" ry="35" fill="#22c55e"/>
+<ellipse cx="78" cy="60" rx="14" ry="20" fill="#4ade80" opacity="0.3"/>
+</svg>
+</div>
+
+<!-- GATE OVERLAY -->
+<div id="block-overlay">
+<div class="gate-box">
+<div style="font-size:52px;margin-bottom:14px;">🔒</div>
+<h2 style="font-size:22px;font-weight:700;margin-bottom:8px;">Welcome to GeoMorph</h2>
+<p style="color:#9ca3af;font-size:13px;margin-bottom:22px;">Geography Dept · Raha College · Please login or create an account to explore.</p>
+<div class="gate-tabs">
+<button class="gate-tab active" onclick="showGateTab('login')">Login</button>
+<button class="gate-tab" onclick="showGateTab('signup')">Sign Up</button>
+</div>
+<div id="gate-login">
+<input class="modal-input" id="gate-username" type="text" placeholder="Username or Email">
+<input class="modal-input" id="gate-password" type="password" placeholder="Password">
+<div class="terms-check"><input type="checkbox" id="gate-terms-login"><label for="gate-terms-login">I agree to the <a href="#" onclick="openModal('terms-modal');event.stopPropagation();" style="color:#4ade80;">Terms &amp; Conditions</a> and privacy policy.</label></div>
+<button class="btn-green" onclick="gateLogin()">Login &amp; Enter 🚀</button>
+</div>
+<div id="gate-signup" style="display:none;">
+<input class="modal-input" id="gate-name" type="text" placeholder="Full Name">
+<input class="modal-input" id="gate-email" type="email" placeholder="Email Address">
+<input class="modal-input" id="gate-pass2" type="password" placeholder="Create Password (min 6 chars)">
+<div class="terms-check"><input type="checkbox" id="gate-terms-signup"><label for="gate-terms-signup">I agree to the <a href="#" onclick="openModal('terms-modal');event.stopPropagation();" style="color:#4ade80;">Terms &amp; Conditions</a>. I am 13+ years old.</label></div>
+<button class="btn-blue" onclick="gateSignup()">Create Account &amp; Enter</button>
+</div>
+</div>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- VIDEO BG (Cloudinary) -->
+<video autoplay loop muted playsinline class="video-background">
+<source src="https://res.cloudinary.com/dj08wncsh/video/upload/v1781592851/gemini_generated_video_f801d910_bx1vxk.mp4" type="video/mp4">
+</video>
+
+<!-- HERO -->
+<section id="hero-section">
+<header>
+<div class="logo">
+<img src="https://api.dicebear.com/7.x/avataaars/svg?seed=GeoMorph&backgroundColor=0f172a" alt="Logo">
+GeoMorph
+</div>
+<nav>
+<ul class="nav-links">
+<li><a href="#" onclick="switchPage('home');return false;" class="active-link">Home</a></li>
+<li><a href="#" onclick="switchPage('explanation');return false;">Explanation</a></li>
+<li><a href="#" onclick="switchPage('quiz');return false;">Quiz</a></li>
+<li><a href="#" onclick="switchPage('askai');return false;">Ask AI</a></li>
+<li><a href="#" onclick="switchPage('rateus');return false;">Rate Us</a></li>
+<li><a href="#" onclick="switchPage('help');return false;">Help</a></li>
+<li><a href="#" onclick="switchPage('donation');return false;">Donate</a></li>
+<li><a href="#" onclick="openModal('about-dev-modal');return false;">Developer</a></li>
+</ul>
+<div id="header-auth-area">
+<a href="#" class="login-btn" onclick="openModal('auth-modal');return false;"><i class="fas fa-user"></i> Login / Sign Up</a>
+</div>
+</nav>
+</header>
+<main class="hero-main">
+<h1>Geography Department</h1>
+<h2>Raha College · Nagaon · Assam</h2>
+<div class="scroll-hint"><i class="fas fa-chevron-down"></i><span>Explore</span></div>
+</main>
+</section>
+
+<!-- STICKY TABS -->
+<div id="main-nav-tabs">
+<button class="tab-btn active" onclick="switchPage('home')">🏠 Home</button>
+<button class="tab-btn" onclick="switchPage('explanation')">📖 Explanation</button>
+<button class="tab-btn" onclick="switchPage('quiz')">🧠 Quiz</button>
+<button class="tab-btn" onclick="switchPage('askai')">🤖 Ask AI</button>
+<button class="tab-btn" onclick="switchPage('rateus')">⭐ Rate Us</button>
+<button class="tab-btn" onclick="switchPage('help')">📞 Help</button>
+<button class="tab-btn" onclick="switchPage('donation')">💚 Donate</button>
+</div>
+
+<!-- PAGE: HOME -->
+<div id="page-home" class="page active content-section">
+<section class="sec" style="padding-bottom:0;">
+<div style="max-width:900px;margin:0 auto;" data-aos="fade-up">
+<div id="greeting-box">
+<div id="greeting-text">Loading greeting...</div>
+<button onclick="nextGreeting()" style="background:none;border:1px solid rgba(255,255,255,0.2);color:#9ca3af;border-radius:20px;padding:6px 16px;font-size:12px;cursor:pointer;font-family:'Montserrat',sans-serif;">Next Message ✨</button>
+</div>
+</div>
+</section>
+<section class="sec">
+<div style="max-width:1100px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>About Geomorphology</h2><div class="line"></div><p>The scientific study of Earth's landforms and the processes that shape them — from plate tectonics to river erosion.</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;" data-aos="fade-up">
+<div class="glass-card" style="padding:32px;">
+<h3 style="font-size:20px;font-weight:700;color:#4ade80;margin-bottom:20px;">Earth's Internal Structure</h3>
+<ul style="list-style:none;">
+<li style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;"><span style="width:12px;height:12px;min-width:12px;margin-top:4px;background:#ef4444;border-radius:50%;box-shadow:0 0 8px #ef4444;"></span><div><strong style="color:#fff;">Inner Core</strong><br><span style="font-size:13px;color:#9ca3af;">Solid iron &amp; nickel, ~5,700°C temperature.</span></div></li>
+<li style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;"><span style="width:12px;height:12px;min-width:12px;margin-top:4px;background:#f97316;border-radius:50%;box-shadow:0 0 8px #f97316;"></span><div><strong style="color:#fff;">Outer Core</strong><br><span style="font-size:13px;color:#9ca3af;">Liquid iron &amp; nickel, generates Earth's magnetic field.</span></div></li>
+<li style="display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;"><span style="width:12px;height:12px;min-width:12px;margin-top:4px;background:#eab308;border-radius:50%;box-shadow:0 0 8px #eab308;"></span><div><strong style="color:#fff;">The Mantle</strong><br><span style="font-size:13px;color:#9ca3af;">Semi-solid magma; convection drives plate tectonics.</span></div></li>
+<li style="display:flex;align-items:flex-start;gap:14px;"><span style="width:12px;height:12px;min-width:12px;margin-top:4px;background:#3b82f6;border-radius:50%;box-shadow:0 0 8px #3b82f6;"></span><div><strong style="color:#fff;">The Crust</strong><br><span style="font-size:13px;color:#9ca3af;">Continental (thick) and oceanic (thin) outer shell.</span></div></li>
+</ul>
+</div>
+<div style="display:flex;justify-content:center;" data-aos="zoom-in">
+<div style="position:relative;width:220px;height:220px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(59,130,246,0.3);">
+<div style="position:absolute;inset:0;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-radius:50%;animation:pulse 3s infinite;"></div>
+<div style="position:absolute;inset:16px;background:linear-gradient(135deg,#ca8a04,#92400e);border-radius:50%;z-index:1;"></div>
+<div style="position:absolute;inset:42px;background:linear-gradient(135deg,#ea580c,#dc2626);border-radius:50%;z-index:2;"></div>
+<div style="position:absolute;inset:72px;background:linear-gradient(135deg,#991b1b,#7f1d1d);border-radius:50%;z-index:3;display:flex;align-items:center;justify-content:center;"><span style="font-size:10px;font-weight:700;text-align:center;color:#fff;">INNER<br>CORE</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="sec" style="background:rgba(5,10,20,0.95);">
+<div style="max-width:1100px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>Assam Geomorphology</h2><div class="line"></div><p>Assam's unique geological features shaped by the Himalayan orogeny and the mighty Brahmaputra river system.</p></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;" data-aos="fade-up">
+<div>
+<div class="assam-feat"><div class="assam-icon" style="background:rgba(59,130,246,0.2);">🌊</div><div><h5 style="font-weight:700;color:#fff;margin-bottom:4px;">Brahmaputra Floodplains</h5><p style="font-size:13px;color:#9ca3af;">The river is characterized by a braided channel pattern, frequent shifting, and severe floods that deposit fertile alluvium.</p></div></div>
+<div class="assam-feat"><div class="assam-icon" style="background:rgba(74,222,128,0.2);">🌿</div><div><h5 style="font-weight:700;color:#fff;margin-bottom:4px;">Kaziranga Landscape</h5><p style="font-size:13px;color:#9ca3af;">Tall elephant grass, marshland, and tropical moist broadleaf forests formed by alluvial deposits over millennia.</p></div></div>
+<div class="assam-feat"><div class="assam-icon" style="background:rgba(234,179,8,0.2);">⛰️</div><div><h5 style="font-weight:700;color:#fff;margin-bottom:4px;">Mikir Hills &amp; Barail Range</h5><p style="font-size:13px;color:#9ca3af;">Ancient hills composed of Archaean rocks, contrasting with the young alluvial plains of the valley.</p></div></div>
+<div class="assam-feat"><div class="assam-icon" style="background:rgba(168,85,247,0.2);">🏔️</div><div><h5 style="font-weight:700;color:#fff;margin-bottom:4px;">Patkai Hills</h5><p style="font-size:13px;color:#9ca3af;">Part of the Indo-Burma ranges, formed by the collision of the Indian and Eurasian plates on Assam's eastern border.</p></div></div>
+</div>
+<div>
+<img src="https://picsum.photos/seed/brahmaputra/600/400" alt="Assam River" style="width:100%;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,0.5);">
+<div style="margin-top:16px;padding:16px;background:rgba(234,179,8,0.1);border-left:4px solid #eab308;border-radius:8px;">
+<p style="font-size:13px;color:#d1d5db;font-style:italic;">"The Brahmaputra is one of the largest rivers in the world, known for its enormous sediment load and propensity to change course."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="sec">
+<div style="max-width:1100px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>Landforms Gallery</h2><div class="line"></div></div>
+<div class="gallery-grid" data-aos="fade-up">
+<img src="https://picsum.photos/seed/canyon/400/600" alt="Fluvial">
+<img src="https://picsum.photos/seed/glacier2/400/300" alt="Glacial">
+<img src="https://picsum.photos/seed/desert/400/300" alt="Aeolian">
+<img src="https://picsum.photos/seed/coast/400/600" alt="Coastal">
+<img src="https://picsum.photos/seed/karst/400/600" alt="Karst">
+<img src="https://picsum.photos/seed/mountain/400/300" alt="Structural">
+<img src="https://picsum.photos/seed/lake/400/300" alt="Lacustrine">
+<img src="https://picsum.photos/seed/assam/400/600" alt="Assam">
+</div>
+</div>
+</section>
+</div>
+
+<!-- PAGE: EXPLANATION -->
+<div id="page-explanation" class="page content-section">
+<section class="sec" style="background:rgba(5,10,20,0.95);">
+<div style="max-width:900px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>Lecture Video</h2><div class="line"></div><p>Geography &amp; Geomorphology video lecture — hosted on Cloudinary.</p></div>
+<div class="glass-card" style="padding:24px;" data-aos="zoom-in">
+<div class="video-embed-wrap">
+<iframe src="https://player.cloudinary.com/embed/?public_id=gemini_generated_video_f801d910_bx1vxk&cloud_name=dj08wncsh&player[autoplay]=false&player[muted]=false&player[controls]=true" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p style="text-align:center;color:#9ca3af;font-size:13px;margin-top:12px;"><i class="fas fa-play-circle" style="color:#4ade80;margin-right:6px;"></i>Geography Department — Official Lecture Video</p>
+</div>
+</div>
+</section>
+<section class="sec">
+<div style="max-width:1100px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>Geomorphic Processes</h2><div class="line"></div><p>Forces that continuously shape Earth's surface.</p></div>
+<div class="glass-card" style="padding:24px;margin-bottom:60px;" data-aos="zoom-in">
+<div id="earth-container"></div>
+<p style="text-align:center;color:#9ca3af;font-size:13px;margin-top:10px;">🖱️ Drag to rotate the 3D Earth</p>
+</div>
+<h3 style="font-size:20px;font-weight:700;color:#60a5fa;text-align:center;margin-bottom:28px;" data-aos="fade-up"><i class="fas fa-mountain" style="margin-right:8px;"></i>Endogenic Processes (Internal)</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-bottom:56px;">
+<div class="process-card" data-aos="fade-up"><img src="https://picsum.photos/seed/volcano/400/250" alt="Volcanism"><h4 style="font-weight:700;font-size:16px;margin-bottom:8px;color:#fff;">Volcanism</h4><p style="font-size:13px;color:#9ca3af;">Movement of molten rock (magma) to the surface. Creates lava plateaus, volcanic cones, geysers, calderas, and hot springs.</p></div>
+<div class="process-card" data-aos="fade-up" data-aos-delay="100"><img src="https://picsum.photos/seed/earthquake/400/250" alt="Diastrophism"><h4 style="font-weight:700;font-size:16px;margin-bottom:8px;color:#fff;">Diastrophism</h4><p style="font-size:13px;color:#9ca3af;">Deformation of the Earth's crust by folding and faulting — responsible for mountain building (Orogeny) and rift valleys.</p></div>
+<div class="process-card" data-aos="fade-up" data-aos-delay="200"><img src="https://picsum.photos/seed/plate/400/250" alt="Plate Tectonics"><h4 style="font-weight:700;font-size:16px;margin-bottom:8px;color:#fff;">Plate Tectonics</h4><p style="font-size:13px;color:#9ca3af;">Convergent, divergent, and transform plate boundaries explain mountains, ocean trenches, volcanic arcs, and mid-ocean ridges.</p></div>
+<div class="process-card" data-aos="fade-up" data-aos-delay="300"><img src="https://picsum.photos/seed/seismic/400/250" alt="Seismic Activity"><h4 style="font-weight:700;font-size:16px;margin-bottom:8px;color:#fff;">Seismic Activity</h4><p style="font-size:13px;color:#9ca3af;">Earthquakes along fault lines reshape the landscape. Assam lies in Seismic Zone V — India's highest risk zone.</p></div>
+</div>
+<h3 style="font-size:20px;font-weight:700;color:#4ade80;text-align:center;margin-bottom:28px;" data-aos="fade-up"><i class="fas fa-wind" style="margin-right:8px;"></i>Exogenic Processes (External)</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-bottom:60px;">
+<div class="glass-card" style="padding:20px;border-top:4px solid #3b82f6;" data-aos="flip-left"><i class="fas fa-water" style="font-size:28px;color:#3b82f6;margin-bottom:10px;display:block;"></i><h4 style="font-weight:700;margin-bottom:6px;color:#fff;">Fluvial</h4><p style="font-size:12px;color:#9ca3af;">Erosion &amp; deposition by rivers. Forms: V-Valleys, Deltas, Ox-bow Lakes, Alluvial Fans, Meanders.</p></div>
+<div class="glass-card" style="padding:20px;border-top:4px solid #67e8f9;" data-aos="flip-left" data-aos-delay="80"><i class="fas fa-snowflake" style="font-size:28px;color:#67e8f9;margin-bottom:10px;display:block;"></i><h4 style="font-weight:700;margin-bottom:6px;color:#fff;">Glacial</h4><p style="font-size:12px;color:#9ca3af;">Action of ice. Forms: Cirques, Arêtes, U-valleys, Drumlins, Moraines, Fjords.</p></div>
+<div class="glass-card" style="padding:20px;border-top:4px solid #eab308;" data-aos="flip-left" data-aos-delay="160"><i class="fas fa-wind" style="font-size:28px;color:#eab308;margin-bottom:10px;display:block;"></i><h4 style="font-weight:700;margin-bottom:6px;color:#fff;">Aeolian</h4><p style="font-size:12px;color:#9ca3af;">Action of wind. Forms: Sand Dunes, Barchans, Yardangs, Deflation Hollows, Loess.</p></div>
+<div class="glass-card" style="padding:20px;border-top:4px solid #a855f7;" data-aos="flip-left" data-aos-delay="240"><i class="fas fa-water" style="font-size:28px;color:#a855f7;margin-bottom:10px;display:block;"></i><h4 style="font-weight:700;margin-bottom:6px;color:#fff;">Coastal</h4><p style="font-size:12px;color:#9ca3af;">Wave action. Forms: Cliffs, Sea Arches, Sea Caves, Stacks, Spits.</p></div>
+<div class="glass-card" style="padding:20px;border-top:4px solid #f43f5e;" data-aos="flip-left" data-aos-delay="320"><i class="fas fa-tint" style="font-size:28px;color:#f43f5e;margin-bottom:10px;display:block;"></i><h4 style="font-weight:700;margin-bottom:6px;color:#fff;">Karst</h4><p style="font-size:12px;color:#9ca3af;">Dissolution of limestone. Forms: Sinkholes, Caves, Stalactites, Stalagmites, Dolines.</p></div>
+<div class="glass-card" style="padding:20px;border-top:4px solid #22d3ee;" data-aos="flip-left" data-aos-delay="400"><i class="fas fa-mountain" style="font-size:28px;color:#22d3ee;margin-bottom:10px;display:block;"></i><h4 style="font-weight:700;margin-bottom:6px;color:#fff;">Mass Movement</h4><p style="font-size:12px;color:#9ca3af;">Gravity-driven. Forms: Landslides, Rockfalls, Soil Creep, Slumps, Mudflows.</p></div>
+</div>
+<div class="sec-heading" data-aos="fade-up" style="margin-top:20px;"><h2>Geomorphology Q&amp;A (30+)</h2><div class="line"></div><p>Click any question to reveal the answer.</p></div>
+<div id="geo-qa-list" data-aos="fade-up"></div>
+</div>
+</section>
+<section class="sec" style="background:rgba(5,10,20,0.95);">
+<div style="max-width:800px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>Know the Developer (20+ Q&amp;A)</h2><div class="line"></div><p>Personal questions about Reinhard son Sangma.</p></div>
+<div id="personal-qa-list" data-aos="fade-up"></div>
+</div>
+</section>
+</div>
+
+<!-- PAGE: QUIZ -->
+<div id="page-quiz" class="page content-section">
+<section class="sec" style="background:linear-gradient(135deg,rgba(10,30,60,0.97),rgba(10,40,25,0.97));">
+<div style="max-width:740px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>Knowledge Check</h2><div class="line"></div><p>30+ randomised Geomorphology questions — 10 per round. Beat your high score!</p></div>
+<div class="glass-card" style="padding:36px;" data-aos="zoom-in">
+<div id="quiz-start" style="text-align:center;">
+<div style="font-size:52px;margin-bottom:16px;">🎮</div>
+<h3 style="font-size:20px;font-weight:700;margin-bottom:8px;">Ready to be tested?</h3>
+<p style="color:#9ca3af;margin-bottom:16px;">10 random questions each round. Explanations shown after each answer!</p>
+<div style="background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);border-radius:12px;padding:14px 24px;margin-bottom:24px;display:inline-block;">
+<p style="font-size:13px;color:#9ca3af;">🏅 High Score: <span id="high-score-display" style="color:#4ade80;font-weight:700;">0</span> / 10</p>
+</div><br>
+<button onclick="startQuiz()" class="btn-green" style="max-width:200px;margin:0 auto;">Start Quiz 🚀</button>
+</div>
+<div id="quiz-game" style="display:none;">
+<div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;color:#9ca3af;">
+<span id="q-count">Question 1/10</span><span id="q-score">Score: 0</span>
+</div>
+<div style="height:6px;background:rgba(255,255,255,0.1);border-radius:3px;margin-bottom:24px;">
+<div id="q-bar" style="height:6px;background:#4ade80;border-radius:3px;width:10%;transition:width 0.4s;"></div>
+</div>
+<h3 id="q-text" style="font-size:17px;font-weight:700;color:#fff;margin-bottom:20px;line-height:1.5;"></h3>
+<div id="q-options"></div>
+<div id="q-explanation" style="margin-top:14px;padding:12px 16px;background:rgba(74,222,128,0.1);border-left:3px solid #4ade80;border-radius:8px;font-size:13px;color:#a7f3d0;display:none;line-height:1.7;"></div>
+</div>
+<div id="quiz-result" style="display:none;text-align:center;">
+<div id="result-emoji" style="font-size:60px;margin-bottom:12px;">🏆</div>
+<h3 style="font-size:24px;font-weight:700;color:#fff;margin-bottom:6px;">Quiz Completed!</h3>
+<p style="color:#9ca3af;margin-bottom:4px;">You scored <span id="final-score" style="color:#4ade80;font-weight:700;font-size:28px;">0</span> out of 10</p>
+<p id="score-msg" style="color:#9ca3af;margin-bottom:24px;font-size:14px;"></p>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+<button onclick="startQuiz()" class="btn-green" style="max-width:160px;">Try Again 🔁</button>
+<button onclick="switchPage('askai')" class="btn-blue" style="max-width:160px;margin-top:0;">Ask AI 🤖</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- PAGE: ASK AI -->
+<div id="page-askai" class="page content-section">
+<section class="sec">
+<div style="max-width:800px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>Ask AI — GeoBot</h2><div class="line"></div><p>Ask anything about Geomorphology, Assam's geography, or the Geography Department. Powered by Claude AI.</p></div>
+<div class="glass-card" style="padding:28px;" data-aos="fade-up">
+<div id="ai-chat-messages">
+<div class="ai-msg bot">👋 Hello! I'm <strong>GeoBot</strong>, your Geography AI assistant. Ask me anything about geomorphology, landforms, rivers, Assam's geography, plate tectonics, or your course!</div>
+</div>
+<div class="ai-input-row">
+<input type="text" id="ai-input" placeholder="Ask about geomorphology, Assam, landforms..." onkeydown="if(event.key==='Enter')sendAI()">
+<button onclick="sendAI()"><i class="fas fa-paper-plane"></i></button>
+</div>
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+<button onclick="quickAsk('What is geomorphology?')" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:'Montserrat',sans-serif;">What is geomorphology?</button>
+<button onclick="quickAsk('Explain the Brahmaputra river system in Assam')" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:'Montserrat',sans-serif;">Brahmaputra river</button>
+<button onclick="quickAsk('Why is Assam earthquake-prone?')" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:'Montserrat',sans-serif;">Earthquakes in Assam</button>
+<button onclick="quickAsk('Difference between endogenic and exogenic processes')" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:'Montserrat',sans-serif;">Endo vs Exo processes</button>
+<button onclick="quickAsk('What are fluvial landforms and examples?')" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#9ca3af;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:'Montserrat',sans-serif;">Fluvial landforms</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- PAGE: RATE US -->
+<div id="page-rateus" class="page content-section">
+<section class="sec">
+<div style="max-width:700px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>Rate Our Website</h2><div class="line"></div><p>Your rating is sent directly to <strong style="color:#4ade80;">reinsangma@gmail.com</strong></p></div>
+<div class="glass-card" style="padding:36px;" data-aos="fade-up">
+<form action="https://formsubmit.co/reinsangma@gmail.com" method="POST" onsubmit="return validateRating()">
+<input type="hidden" name="_subject" value="⭐ New Website Rating – GeoMorph">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" id="rating-val-input" name="star_rating" value="">
+<h3 style="text-align:center;font-size:18px;font-weight:700;margin-bottom:6px;">How would you rate this website?</h3>
+<p style="text-align:center;color:#9ca3af;font-size:13px;margin-bottom:16px;">Tap a star to select your rating</p>
+<div class="star-rating" id="star-row">
+<span class="star" onclick="setRating(1)">★</span>
+<span class="star" onclick="setRating(2)">★</span>
+<span class="star" onclick="setRating(3)">★</span>
+<span class="star" onclick="setRating(4)">★</span>
+<span class="star" onclick="setRating(5)">★</span>
+</div>
+<p id="rating-label" style="text-align:center;color:#fbbf24;font-weight:600;margin-bottom:20px;min-height:22px;font-size:14px;"></p>
+<div class="form-grid">
+<div class="form-group"><label>Your Name</label><input type="text" name="name" placeholder="Your name" required></div>
+<div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com"></div>
+</div>
+<div class="form-group"><label>What did you like most?</label><input type="text" name="liked_most" placeholder="e.g. the quiz, 3D earth, AI chatbot..."></div>
+<div class="form-group"><label>What can we improve?</label><textarea name="improvement" placeholder="Your suggestions help us grow..."></textarea></div>
+<button type="submit" class="btn-green">Submit Rating ⭐</button>
+</form>
+</div>
+</div>
+</section>
+</div>
+
+<!-- PAGE: HELP -->
+<div id="page-help" class="page content-section">
+<section class="sec">
+<div style="max-width:800px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>Need Any Help?</h2><div class="line"></div><p>Contact us on WhatsApp, Telegram, or Email — we respond quickly!</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:48px;" data-aos="fade-up">
+<a href="https://wa.me/917086941967" target="_blank" style="text-decoration:none;">
+<div class="donation-card" style="border-color:rgba(37,211,102,0.3);">
+<div style="font-size:44px;margin-bottom:12px;">💬</div>
+<h4 style="font-weight:700;color:#25d366;margin-bottom:6px;">WhatsApp</h4>
+<p style="font-size:13px;color:#9ca3af;margin-bottom:12px;">Tap to chat directly on WhatsApp.</p>
+<p style="font-size:14px;font-weight:600;color:#fff;">+91 7086941967</p>
+</div>
+</a>
+<a href="https://t.me/+917086941967" target="_blank" style="text-decoration:none;">
+<div class="donation-card" style="border-color:rgba(0,136,204,0.3);">
+<div style="font-size:44px;margin-bottom:12px;">✈️</div>
+<h4 style="font-weight:700;color:#0088cc;margin-bottom:6px;">Telegram</h4>
+<p style="font-size:13px;color:#9ca3af;margin-bottom:12px;">Message on Telegram anytime.</p>
+<p style="font-size:14px;font-weight:600;color:#fff;">+91 7086941967</p>
+</div>
+</a>
+<a href="mailto:reinsangma@gmail.com" style="text-decoration:none;">
+<div class="donation-card" style="border-color:rgba(74,222,128,0.3);">
+<div style="font-size:44px;margin-bottom:12px;">📧</div>
+<h4 style="font-weight:700;color:#4ade80;margin-bottom:6px;">Email</h4>
+<p style="font-size:13px;color:#9ca3af;margin-bottom:12px;">Send a detailed email.</p>
+<p style="font-size:14px;font-weight:600;color:#fff;">reinsangma@gmail.com</p>
+</div>
+</a>
+</div>
+<div class="sec-heading" data-aos="fade-up"><h2>Send a Message</h2><div class="line"></div></div>
+<div class="glass-card" style="padding:36px;" data-aos="fade-up">
+<form action="https://formsubmit.co/reinsangma@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Help Request – GeoMorph">
+<input type="hidden" name="_captcha" value="false">
+<div class="form-grid">
+<div class="form-group"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>
+<div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required></div>
+</div>
+<div class="form-group"><label>Subject</label><input type="text" name="subject" placeholder="What do you need help with?"></div>
+<div class="form-group"><label>Message</label><textarea name="message" placeholder="Describe your issue or question..." required></textarea></div>
+<button type="submit" class="btn-green">Send Message ✉️</button>
+</form>
+</div>
+</div>
+</section>
+</div>
+
+<!-- PAGE: DONATION -->
+<div id="page-donation" class="page content-section">
+<section class="sec">
+<div style="max-width:800px;margin:0 auto;">
+<div class="sec-heading" data-aos="fade-up"><h2>Support This Project 💚</h2><div class="line"></div><p>Built with love by a student developer. Your donation keeps this portal running and improving!</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:40px;" data-aos="fade-up">
+<div class="donation-card"><div style="font-size:36px;margin-bottom:10px;">☕</div><h4 style="font-weight:700;color:#fff;margin-bottom:6px;">Buy a Coffee</h4><p style="font-size:13px;color:#9ca3af;">₹50 — Fuel one coding session</p></div>
+<div class="donation-card" style="border-color:rgba(74,222,128,0.4);"><div style="font-size:36px;margin-bottom:10px;">🌱</div><h4 style="font-weight:700;color:#4ade80;margin-bottom:6px;">Supporter</h4><p style="font-size:13px;color:#9ca3af;">₹100 — Help host this site</p></div>
+<div class="donation-card" style="border-color:rgba(251,191,36,0.4);"><div style="font-size:36px;margin-bottom:10px;">⭐</div><h4 style="font-weight:700;color:#fbbf24;margin-bottom:6px;">Champion</h4><p style="font-size:13px;color:#9ca3af;">₹500 — Major upgrade sponsor</p></div>
+</div>
+<div class="glass-card" style="padding:36px;text-align:center;" data-aos="zoom-in">
+<h3 style="font-size:20px;font-weight:700;margin-bottom:6px;">Scan to Donate via UPI</h3>
+<p style="color:#9ca3af;font-size:13px;margin-bottom:20px;">Scan with Google Pay, PhonePe, Paytm, or any UPI app.</p>
+<div style="background:#fff;border-radius:16px;padding:20px;display:inline-block;margin-bottom:16px;">
+<img src="https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=reinsangma@oksbi%26pn=Reinhard+Sangma&size=200x200" alt="UPI QR" style="width:200px;height:200px;display:block;">
+</div>
+<p style="font-size:15px;font-weight:700;color:#4ade80;margin-bottom:4px;">UPI ID: reinsangma@oksbi</p>
+<p style="font-size:13px;color:#9ca3af;">Reinhard son Sangma · SBI</p>
+</div>
+</div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;margin-bottom:36px;">
+<div><h4 style="font-size:18px;font-weight:700;color:#4ade80;margin-bottom:12px;">GeoMorph</h4><p style="font-size:13px;color:#6b7280;line-height:1.7;">Educational portal by the Geography Department, Raha College, Nagaon, Assam.</p></div>
+<div><h4 style="font-weight:700;margin-bottom:12px;color:#fff;">Quick Links</h4>
+<ul style="list-style:none;">
+<li style="margin-bottom:6px;"><a href="#" onclick="switchPage('home');return false;" style="color:#6b7280;font-size:13px;text-decoration:none;">Home</a></li>
+<li style="margin-bottom:6px;"><a href="#" onclick="switchPage('quiz');return false;" style="color:#6b7280;font-size:13px;text-decoration:none;">Quiz</a></li>
+<li style="margin-bottom:6px;"><a href="#" onclick="openModal('terms-modal');return false;" style="color:#6b7280;font-size:13px;text-decoration:none;">Terms &amp; Conditions</a></li>
+<li><a href="#" onclick="openModal('about-dev-modal');return false;" style="color:#6b7280;font-size:13px;text-decoration:none;">About Developer</a></li>
+</ul>
+</div>
+<div><h4 style="font-weight:700;margin-bottom:12px;color:#fff;">Contact</h4>
+<p style="font-size:13px;color:#6b7280;margin-bottom:6px;"><i class="fas fa-envelope" style="margin-right:8px;color:#4ade80;"></i>reinsangma@gmail.com</p>
+<p style="font-size:13px;color:#6b7280;margin-bottom:6px;"><i class="fab fa-whatsapp" style="margin-right:8px;color:#4ade80;"></i>+91 7086941967</p>
+<p style="font-size:13px;color:#6b7280;"><i class="fab fa-telegram" style="margin-right:8px;color:#4ade80;"></i>+91 7086941967</p>
+</div>
+<div><h4 style="font-weight:700;margin-bottom:12px;color:#fff;">Developer</h4><p style="font-size:13px;color:#6b7280;margin-bottom:8px;">Reinhard son Sangma</p><p style="font-size:12px;color:#4b5563;">B.A. 5th Sem · Raha College</p></div>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:20px;text-align:center;font-size:12px;color:#4b5563;">&copy; 2025 Geography Department · Raha College. Designed by <span style="color:#4ade80;">Reinhard son Sangma</span></div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+<a href="https://wa.me/917086941967" target="_blank" class="float-btn float-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<a href="https://t.me/+917086941967" target="_blank" class="float-btn float-tg" title="Telegram"><i class="fab fa-telegram"></i></a>
+<button class="float-btn float-up" onclick="window.scrollTo({top:0,behavior:'smooth'});" title="Back to top"><i class="fas fa-arrow-up"></i></button>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="auth-modal" class="modal-overlay">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal('auth-modal')"><i class="fas fa-times"></i></button>
+<div style="display:flex;gap:8px;margin-bottom:24px;">
+<button class="gate-tab active" id="auth-tab-login" onclick="switchAuthTab('login')">Login</button>
+<button class="gate-tab" id="auth-tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+</div>
+<div id="auth-login">
+<h2 style="font-size:20px;font-weight:700;text-align:center;margin-bottom:18px;">Welcome Back 👋</h2>
+<input class="modal-input" id="auth-username" type="text" placeholder="Username">
+<input class="modal-input" id="auth-password" type="password" placeholder="Password">
+<button class="btn-green" onclick="doLogin()">Login</button>
+</div>
+<div id="auth-signup" style="display:none;">
+<h2 style="font-size:20px;font-weight:700;text-align:center;margin-bottom:18px;">Create Account</h2>
+<input class="modal-input" id="auth-name" type="text" placeholder="Full Name">
+<input class="modal-input" id="auth-email" type="email" placeholder="Email Address">
+<input class="modal-input" id="auth-pass" type="password" placeholder="Password (min 6 chars)">
+<div class="terms-check"><input type="checkbox" id="auth-terms-check"><label for="auth-terms-check">I agree to the <a href="#" onclick="openModal('terms-modal');return false;" style="color:#4ade80;">Terms &amp; Conditions</a>.</label></div>
+<button class="btn-blue" onclick="doSignup()">Sign Up</button>
+</div>
+<p style="text-align:center;font-size:11px;color:#6b7280;margin-top:14px;">By continuing you agree to our <a href="#" onclick="openModal('terms-modal');return false;" style="color:#4ade80;">Terms</a>.</p>
+</div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div id="profile-modal" class="modal-overlay">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal('profile-modal')"><i class="fas fa-times"></i></button>
+<div style="text-align:center;margin-bottom:24px;">
+<div id="profile-avatar-letter" style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#4ade80);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:28px;font-weight:700;">R</div>
+<h2 id="profile-display-name" style="font-size:20px;font-weight:700;margin-bottom:4px;">User</h2>
+<p id="profile-display-email" style="font-size:13px;color:#9ca3af;"></p>
+</div>
+<div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:16px;margin-bottom:16px;">
+<p style="font-size:13px;color:#9ca3af;margin-bottom:4px;">Member since</p>
+<p id="profile-since" style="font-size:14px;color:#fff;font-weight:600;"></p>
+</div>
+<button class="btn-red" onclick="doLogout()" style="margin-top:0;">Logout <i class="fas fa-sign-out-alt"></i></button>
+<button class="btn-red" onclick="confirmDelete()" style="background:linear-gradient(135deg,#4b0202,#7f1d1d);margin-top:8px;opacity:0.75;">🗑️ Delete My Account</button>
+</div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div id="delete-modal" class="modal-overlay">
+<div class="modal-box" style="max-width:380px;">
+<button class="modal-close" onclick="closeModal('delete-modal')"><i class="fas fa-times"></i></button>
+<div style="text-align:center;">
+<div style="font-size:48px;margin-bottom:12px;">⚠️</div>
+<h2 style="font-size:20px;font-weight:700;margin-bottom:8px;">Delete Account?</h2>
+<p style="color:#9ca3af;font-size:13px;margin-bottom:24px;">This permanently removes all your data from this device. Cannot be undone.</p>
+<button class="btn-red" onclick="doDeleteAccount()" style="margin-bottom:8px;">Yes, Delete Everything</button>
+<button onclick="closeModal('delete-modal')" style="width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#9ca3af;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:14px;margin-top:4px;">Cancel</button>
+</div>
+</div>
+</div>
+
+<!-- TERMS MODAL -->
+<div id="terms-modal" class="modal-overlay">
+<div class="modal-box wide">
+<button class="modal-close" onclick="closeModal('terms-modal')"><i class="fas fa-times"></i></button>
+<h2 style="font-size:22px;font-weight:700;color:#fff;margin-bottom:6px;">Terms &amp; Conditions</h2>
+<p style="color:#6b7280;font-size:13px;margin-bottom:24px;">Last updated: 2025 · Geography Department, Raha College</p>
+<h4 style="color:#4ade80;font-size:14px;font-weight:700;margin-bottom:10px;">1. Data Collection &amp; Usage</h4>
+<ul class="terms-list"><li>When you register, we collect your name, email address, and password stored locally in your browser for authentication only.</li><li>Login timestamps and session data are recorded locally for security and dashboard features.</li><li>We do not sell, share, or transfer your personal data to any third party.</li><li>Quiz performance data may be stored locally to track your progress.</li></ul>
+<h4 style="color:#4ade80;font-size:14px;font-weight:700;margin:18px 0 10px;">2. User Responsibilities</h4>
+<ul class="terms-list"><li>You are responsible for maintaining the confidentiality of your login credentials.</li><li>Any misuse — including bypassing authentication or distributing content without permission — is strictly prohibited.</li><li>Users must be 13 years of age or older to create an account.</li></ul>
+<h4 style="color:#4ade80;font-size:14px;font-weight:700;margin:18px 0 10px;">3. Intellectual Property</h4>
+<ul class="terms-list"><li>All content, design, quiz questions, and code are the intellectual property of Reinhard son Sangma and the Geography Department, Raha College.</li><li>Content may be used for personal, non-commercial learning purposes only.</li></ul>
+<h4 style="color:#4ade80;font-size:14px;font-weight:700;margin:18px 0 10px;">4. Privacy &amp; Cookies</h4>
+<ul class="terms-list"><li>This site uses browser localStorage to store session data. No external tracking cookies are used.</li><li>You may clear your browser's localStorage at any time to remove all stored data.</li></ul>
+<h4 style="color:#4ade80;font-size:14px;font-weight:700;margin:18px 0 10px;">5. Disclaimer</h4>
+<ul class="terms-list"><li>Content is provided in good faith for academic purposes. We cannot guarantee completeness of all information.</li><li>This is a student project and does not represent any official policy of Raha College administration.</li></ul>
+<h4 style="color:#4ade80;font-size:14px;font-weight:700;margin:18px 0 10px;">6. Contact</h4>
+<p style="color:#9ca3af;font-size:13px;">For inquiries: <span style="color:#4ade80;">reinsangma@gmail.com</span> | +91 7086941967</p>
+<button onclick="closeModal('terms-modal')" class="btn-green" style="margin-top:24px;">I Understand &amp; Agree ✓</button>
+</div>
+</div>
+
+<!-- ABOUT DEV MODAL -->
+<div id="about-dev-modal" class="modal-overlay">
+<div class="modal-box wide">
+<button class="modal-close" onclick="closeModal('about-dev-modal')"><i class="fas fa-times"></i></button>
+<div style="text-align:center;margin-bottom:24px;">
+<img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Reinhard&backgroundColor=0f172a" alt="Developer" style="width:100px;height:100px;border-radius:50%;border:3px solid #4ade80;margin:0 auto 16px;display:block;">
+<h2 style="font-size:22px;font-weight:700;color:#fff;margin-bottom:4px;">Reinhard son Sangma</h2>
+<p style="color:#4ade80;font-size:14px;font-weight:600;">Self-Taught Web Developer &amp; UI Designer</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;">
+<div class="dev-stat"><div class="val">5th</div><div class="lbl">Semester</div></div>
+<div class="dev-stat"><div class="val">B.A.</div><div class="lbl">Major: Geography</div></div>
+<div class="dev-stat"><div class="val">Raha</div><div class="lbl">College, Nagaon</div></div>
+</div>
+<div class="glass-card" style="padding:20px;margin-bottom:20px;">
+<p style="font-size:14px;color:#cbd5e1;line-height:1.8;">Hi! I am <strong style="color:#4ade80;">Reinhard son Sangma</strong>, currently in <strong style="color:#fff;">B.A. 5th Semester</strong> at <strong style="color:#fff;">Raha College, Nagaon, Assam</strong>, majoring in <strong style="color:#fff;">Geography</strong> with Economics as a minor.<br><br>I am a self-taught developer from <strong style="color:#fff;">Dalimbari Village, West Karbi Anglong, Assam</strong>. I built this entire portal — 3D Earth, AI chatbot, quiz, video, UPI donation, login system — as a single HTML file, using technology to bring quality education to rural students.</p>
+</div>
+<h4 style="color:#fff;font-weight:700;margin-bottom:10px;">Skills &amp; Technologies</h4>
+<div style="margin-bottom:20px;"><span class="dev-badge">HTML / CSS / JS</span><span class="dev-badge">Three.js</span><span class="dev-badge">Glassmorphism UI</span><span class="dev-badge">Python</span><span class="dev-badge">UI Design</span><span class="dev-badge">Geography</span><span class="dev-badge">Claude AI API</span><span class="dev-badge">Canvas API</span></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
+<a href="https://wa.me/917086941967" target="_blank" class="btn-green" style="max-width:180px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+<a href="mailto:reinsangma@gmail.com" class="btn-blue" style="max-width:180px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:0;"><i class="fas fa-envelope"></i> Email</a>
+</div>
+</div>
+</div>
+<script>
+// ===== GREETINGS (30) =====
+const greetings=[
+"🌍 Welcome to GeoMorph — where the Earth speaks and we listen!",
+"🏔️ Mountains were not built in a day. Neither is great knowledge. Keep learning!",
+"🌊 Like the Brahmaputra, let your curiosity flow without boundaries.",
+"⛰️ Every landform tells a story millions of years old. Explore it with us.",
+"🌱 Geography is the canvas on which history is painted. Welcome!",
+"🔬 Science begins with curiosity. Let Geomorphology spark yours today.",
+"🌏 Earth is 4.5 billion years old. What will you discover about it today?",
+"📚 Knowledge is the most renewable resource. Dig deep, learn more.",
+"🌋 Like a volcano, let your passion for learning erupt!",
+"💧 Water shapes mountains. Education shapes futures. Welcome to GeoMorph!",
+"🗺️ The best explorer is not the one who travels far, but who observes deeply.",
+"🧭 Find your direction in the world of Geography today.",
+"🌤️ Clear skies of knowledge await you here. Study with us!",
+"🦁 Brave the terrain of knowledge — this site is your guide.",
+"🌾 From the alluvial plains of Assam to the peaks of the Himalayas — geography is everywhere!",
+"🏞️ Every valley was carved by water. Every achievement is carved by persistence.",
+"🔭 Look beyond the horizon. Geography opens your eyes to the world.",
+"📖 A chapter of Geomorphology a day keeps ignorance away!",
+"🎓 Knowledge earned is knowledge owned. Start your learning journey now.",
+"🌐 The Earth has no shortage of wonders. Neither does this portal.",
+"⚡ Earthquakes reshape the land. Education reshapes the mind.",
+"🌴 Like the forests of Assam — rich, deep, and full of life. So is this portal.",
+"🐘 Kaziranga's rhinos have roamed these lands for thousands of years. Know their home.",
+"💡 Every landform is a lesson waiting to be read. Open the book!",
+"🧗 The climb to knowledge is steep — but the view from the top is worth it.",
+"🌩️ Like monsoon clouds, let ideas pour freely in your mind today!",
+"🏖️ From coastal cliffs to desert dunes — geography has it all covered.",
+"📐 Precision in geography, passion in learning. Welcome, scholar!",
+"🌈 After every hard chapter comes understanding. Keep going!",
+"✨ You've arrived at a place built with love for learning. Make the most of it!"
+];
+let greetingIdx=0;
+function nextGreeting(){
+  greetingIdx=(greetingIdx+1)%greetings.length;
+  const el=document.getElementById('greeting-text');
+  el.style.opacity=0;
+  setTimeout(()=>{el.textContent=greetings[greetingIdx];el.style.opacity=1;},300);
+}
+document.getElementById('greeting-text').textContent=greetings[0];
+setInterval(nextGreeting,6000);
+
+// ===== PERSONAL Q&A (20+) =====
+const personalQA=[
+{q:"Who is the developer of this website?",a:"Reinhard son Sangma — a self-taught web developer and B.A. 5th Semester Geography student at Raha College, Nagaon, Assam."},
+{q:"What is Reinhard's major subject?",a:"Geography is his major subject, with Economics as a minor at Raha College."},
+{q:"Where is Reinhard from?",a:"He is from Dalimbari Village, West Karbi Anglong, Assam — a proud indigenous Garo community of Northeast India."},
+{q:"Which college does Reinhard study in?",a:"Raha College, Nagaon, Assam — a government college known for its strong arts programs."},
+{q:"What semester is Reinhard currently in?",a:"Currently in the 5th Semester of his B.A. program (2025)."},
+{q:"How did Reinhard learn web development?",a:"He is entirely self-taught, learning HTML, CSS, JavaScript, Three.js, Python, and UI/UX design through online resources, tutorials, and personal project-building."},
+{q:"What makes this GeoMorph website special?",a:"It's a single HTML file featuring: Cloudinary video background, 3D Three.js rotating Earth globe, falling leaf animations, tree SVG, glassmorphism cards, AI chatbot (Claude), 30+ quiz questions, UPI donation, login/signup with T&C gate, star rating form, WhatsApp/Telegram help, and watermark system."},
+{q:"What is Reinhard's email address?",a:"reinsangma@gmail.com — feel free to reach out for queries, feedback, or collaboration!"},
+{q:"What is Reinhard's WhatsApp / Telegram number?",a:"+91 7086941967 — available on both WhatsApp and Telegram for quick communication."},
+{q:"What programming languages does Reinhard know?",a:"HTML, CSS, JavaScript (Three.js, Canvas API, Claude AI API), Python, and UI/UX design principles including glassmorphism and responsive design."},
+{q:"What is Reinhard's UPI ID for donations?",a:"reinsangma@oksbi (SBI Bank). Scan the QR code on the Donate page to support his work."},
+{q:"What inspired Reinhard to build this portal?",a:"His passion for combining technology with education — to bring high-quality digital learning tools to students in rural and semi-urban areas of Assam."},
+{q:"Does Reinhard design everything himself?",a:"Yes! Every color scheme, animation, layout, content section, and code was crafted single-handedly by Reinhard."},
+{q:"What is Reinhard's career goal?",a:"To become a full-stack developer and create impactful educational technology platforms serving students across Northeast India and beyond."},
+{q:"What community does Reinhard belong to?",a:"He belongs to the Garo indigenous community of West Karbi Anglong, Assam — a rich cultural heritage of Northeast India."},
+{q:"How many major features does this website have?",a:"Over 15 major features: Cloudinary video BG, 3D Earth globe, AI chatbot, 30+ quiz, rating form, UPI donation, login/signup gate with T&C, watermark, falling leaves, tree SVG, WhatsApp/Telegram help, gallery, AOS animations, glassmorphism design, and sticky navigation."},
+{q:"What is Reinhard's ambition in technology?",a:"To democratize education through technology and create impactful tools that make quality learning accessible to students regardless of their location or economic background."},
+{q:"Has Reinhard built other projects?",a:"Yes — he has built trading signal apps, data visualization tools, interactive educational portals, and various UI experiments."},
+{q:"What year was GeoMorph built?",a:"2025 — built as part of the Geography Department's digital initiative at Raha College."},
+{q:"What is the name of this geography portal?",a:"GeoMorph — short for Geomorphology, combining Geography education with modern web technology."},
+{q:"Can I contact Reinhard for custom web projects?",a:"Absolutely! Email reinsangma@gmail.com or WhatsApp +91 7086941967. He welcomes freelance and educational project collaborations."},
+];
+
+// ===== GEOMORPHOLOGY Q&A (32) =====
+const geoQA=[
+{q:"What is Geomorphology?",a:"Geomorphology is the scientific study of the origin, evolution, and characteristics of landforms on the Earth's surface. It examines how landforms are created and modified by geological and surface processes over time."},
+{q:"What are endogenic forces?",a:"Endogenic forces originate from within the Earth's interior. They include volcanism, diastrophism (folding & faulting), and plate tectonics. These forces are generally constructive — building up the Earth's surface."},
+{q:"What are exogenic forces?",a:"Exogenic forces act on the Earth's surface from outside — driven by solar energy and gravity. They include weathering, erosion, and deposition by water, wind, ice, and waves. These forces are generally destructive — wearing down the surface."},
+{q:"What is plate tectonics?",a:"Plate tectonics is the theory that Earth's lithosphere is divided into several rigid plates that move relative to each other. Convergent, divergent, and transform boundaries create mountains, ocean trenches, volcanic arcs, earthquakes, and mid-ocean ridges."},
+{q:"How were the Himalayas formed?",a:"The Himalayas were formed by the collision of the Indian Plate with the Eurasian Plate — a convergent plate boundary. This process began about 50 million years ago and continues today, making the Himalayas among the youngest and highest mountain ranges."},
+{q:"What is weathering and what types exist?",a:"Weathering is the breakdown of rocks at or near Earth's surface without significant transport. Types include: (1) Physical/Mechanical — freeze-thaw, thermal expansion; (2) Chemical — hydrolysis, oxidation, carbonation; (3) Biological — root action, lichens."},
+{q:"What is the difference between weathering and erosion?",a:"Weathering breaks rocks in place without transportation. Erosion involves both the breakdown AND transportation of rock material by agents like water, wind, ice, and gravity. Erosion follows weathering."},
+{q:"What is a river delta and give an example?",a:"A delta is a fan-shaped landform deposited at the mouth of a river where it meets slower water. The Ganges-Brahmaputra Delta (Sundarbans) is the world's largest delta, covering 80,000 sq km across India and Bangladesh."},
+{q:"What is an alluvial fan?",a:"An alluvial fan is a fan-shaped deposit of sediment where a fast-moving mountain stream slows and spreads out on reaching flatter ground. Common at mountain foothills in arid/semi-arid regions."},
+{q:"What is a river meander and how do ox-bow lakes form?",a:"A meander is a sinuous bend in a river. When a meander loop becomes so extreme that the river cuts across the narrow neck, it bypasses the loop entirely — leaving behind a crescent-shaped isolated body of water called an ox-bow lake."},
+{q:"What landforms do glaciers create?",a:"Glaciers create erosional forms: Cirques (bowl hollows), Arêtes (sharp ridges), Horns (pyramidal peaks), U-shaped valleys, Fjords. Depositional forms include: Moraines (debris piles), Drumlins (egg-shaped hills), Eskers (ridges from meltwater)."},
+{q:"What is karst topography?",a:"Karst topography develops in areas of soluble rock (mainly limestone) where slightly acidic water dissolves the rock over time. Features include: Sinkholes, Dolines, Poljes, Caves, Stalactites, Stalagmites, and underground drainage systems."},
+{q:"What is the Brahmaputra's channel pattern in Assam?",a:"The Brahmaputra displays a braided channel pattern — dividing into multiple channels separated by sandbars (chars). This results from its enormous sediment load from the Himalayas, frequent flooding, and a wide, shallow valley bed."},
+{q:"Why is Assam highly earthquake-prone?",a:"Assam lies in Seismic Zone V — India's highest seismic risk zone. It sits near the boundary where the Indian Plate continuously collides with the Eurasian Plate. The 1950 Assam earthquake (8.6 magnitude) was one of the strongest earthquakes ever recorded globally."},
+{q:"What is a volcano and what types exist?",a:"A volcano is an opening in Earth's crust through which magma, gases, and ash escape. Types: (1) Shield volcanoes — broad, gently sloping (Hawaii); (2) Stratovolcanoes/Composite — steep, explosive (Fuji, Krakatoa); (3) Cinder cone — small, steep, loose material."},
+{q:"What is the difference between magma and lava?",a:"Magma is molten rock inside the Earth. When it erupts and reaches the surface through a volcanic vent or fissure, it is called lava. When lava cools and solidifies, it forms extrusive igneous rocks like basalt or obsidian."},
+{q:"What is a fault in geology?",a:"A fault is a fracture or zone of fractures in the Earth's crust along which blocks of rock have moved relative to each other. Normal faults (extension), Reverse/Thrust faults (compression), and Strike-slip faults (lateral movement) are the main types."},
+{q:"What is mass wasting (mass movement)?",a:"Mass wasting is the downslope movement of rock, soil, and debris under the direct influence of gravity. Types include: Landslides (fast), Rockfalls, Slumps (rotational), Debris flows, Mudflows, and Soil creep (very slow). Common in hilly Assam during monsoons."},
+{q:"What is isostasy?",a:"Isostasy is the gravitational equilibrium between Earth's crust and the underlying mantle. Thicker, less dense continental crust floats higher than thin, denser oceanic crust. When erosion removes surface material, the crust slowly rises (isostatic rebound)."},
+{q:"What is denudation?",a:"Denudation is the collective term for all processes that lower the surface relief of landforms — including weathering, mass movement, erosion, and transportation. It is the net wearing away of the land surface over geological time."},
+{q:"What is continental drift and who proposed it?",a:"Continental drift, proposed by Alfred Wegener in 1912, is the theory that all continents were once joined as a supercontinent called Pangaea (~300 million years ago). They gradually drifted apart due to mantle convection, forming today's configuration."},
+{q:"What is the Deccan Trap?",a:"The Deccan Traps are one of Earth's largest volcanic provinces, covering about 500,000 sq km of west-central India. Formed ~66 million years ago by massive flood basalt lava outpourings, they may have contributed to the extinction of non-avian dinosaurs."},
+{q:"Explain the rock cycle.",a:"The rock cycle describes the continuous transformation between three rock types: (1) Magma cools → Igneous rock; (2) Weathered sediments compact → Sedimentary rock; (3) Heat/pressure transforms → Metamorphic rock; (4) Melting → returns to Magma."},
+{q:"What is a floodplain and why is it significant?",a:"A floodplain is flat land adjacent to a river, formed by regular flood deposits (alluvium). Floodplains are among Earth's most fertile agricultural zones. The Brahmaputra Valley floodplain sustains millions of people in Assam with rich paddy cultivation."},
+{q:"What is a tsunami and how is it caused?",a:"A tsunami is a series of ocean waves with extremely long wavelengths (up to 200 km) caused by sudden large-scale seafloor displacement — typically from undersea earthquakes, volcanic eruptions, or submarine landslides. The 2004 Indian Ocean tsunami (9.1 magnitude) killed over 230,000 people."},
+{q:"What is the significance of the Shillong Plateau in Assam's geography?",a:"The Shillong Plateau (Meghalaya) is one of the oldest geological formations in South Asia, composed of Archaean crystalline rocks over 2 billion years old. It separates the Brahmaputra Valley (north) from the Barak Valley (south) and creates orographic rainfall — making Cherrapunji/Mawsynram among the wettest places on Earth."},
+{q:"What are fold mountains and how do they form?",a:"Fold mountains form at convergent plate boundaries where compressional forces cause sedimentary rock layers to buckle and fold upward. Examples: Himalayas (India-Eurasia collision), Andes (Nazca-South America collision), Alps (Africa-Eurasia collision)."},
+{q:"What are the types of drainage patterns?",a:"Drainage patterns include: (1) Dendritic — tree-like, most common; (2) Trellis — rectangular, in folded terrain; (3) Radial — from a central high point; (4) Parallel — on steep slopes; (5) Annular — ring-like around domes; (6) Braided — multiple channels (Brahmaputra)."},
+{q:"What is chemical weathering and what are its main processes?",a:"Chemical weathering alters rock mineral composition through chemical reactions: (1) Hydrolysis — feldspar → clay minerals; (2) Oxidation — iron minerals → rust/limonite; (3) Carbonation — limestone dissolved by carbonic acid (H2O+CO2); (4) Solution — soluble salts dissolved by water."},
+{q:"What is the importance of rivers in geomorphology?",a:"Rivers are the most important agents of geomorphological change on Earth. They erode headward and laterally (creating valleys, gorges), transport enormous sediment loads, and deposit material (forming floodplains, deltas, alluvial fans). They drain about 70% of Earth's land surface."},
+{q:"What is soil creep?",a:"Soil creep is the slowest form of mass movement — the imperceptibly slow downslope movement of soil and weathered rock under gravity, usually 0.5-10 cm per year. It is revealed by tilted fence posts, bent tree trunks, and terraced hillslopes."},
+{q:"What are the main features of Assam's physical geography?",a:"Assam's physical geography includes: (1) Brahmaputra Valley — fertile alluvial plains, braided river; (2) Barak Valley — in the south; (3) Mikir (Karbi Anglong) Hills — Archaean rocks; (4) North Cachar Hills; (5) Patkai & Barail Ranges — eastern border; (6) Shillong Plateau edge to the south; (7) Seismic Zone V — high earthquake risk."},
+];
+
+function renderQA(items,containerId){
+  const c=document.getElementById(containerId);
+  if(!c)return;
+  c.innerHTML='';
+  items.forEach(item=>{
+    const div=document.createElement('div');
+    div.className='qa-item';
+    div.innerHTML='<div class="qa-q" onclick="toggleQA(this.parentElement)"><span>'+item.q+'</span><i class="fas fa-chevron-down qa-chevron"></i></div><div class="qa-a">'+item.a+'</div>';
+    c.appendChild(div);
+  });
+}
+function toggleQA(el){
+  const wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.qa-item.open').forEach(x=>x.classList.remove('open'));
+  if(!wasOpen)el.classList.add('open');
+}
+renderQA(geoQA,'geo-qa-list');
+renderQA(personalQA,'personal-qa-list');
+
+// ===== PAGE SWITCHING =====
+const pages=['home','explanation','quiz','askai','rateus','help','donation'];
+function switchPage(name){
+  pages.forEach(p=>{
+    const el=document.getElementById('page-'+p);
+    if(el)el.classList.toggle('active',p===name);
+  });
+  document.querySelectorAll('.tab-btn').forEach((btn,i)=>{btn.classList.toggle('active',pages[i]===name);});
+  const tabsEl=document.getElementById('main-nav-tabs');
+  if(tabsEl)window.scrollTo({top:tabsEl.offsetTop-10,behavior:'smooth'});
+}
+
+// ===== AOS =====
+AOS.init({duration:900,once:true,offset:80});
+
+// ===== WATERMARK =====
+(function(){
+  const layer=document.getElementById('watermark-layer');
+  const text='Reinhard son Sangma';
+  const cols=Math.ceil(window.innerWidth/220)+2;
+  const rows=Math.ceil(window.innerHeight/160)+2;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const el=document.createElement('div');
+    el.className='watermark-text';el.textContent=text;
+    el.style.left=(c*210-30)+'px';el.style.top=(r*150-20)+'px';
+    layer.appendChild(el);
+  }
+})();
+
+// ===== GATE =====
+let gateShown=false;
+setTimeout(()=>{
+  const user=localStorage.getItem('geoUser');
+  if(!user&&!gateShown){gateShown=true;document.getElementById('block-overlay').classList.add('active');}
+},3000);
+function showGateTab(tab){
+  document.getElementById('gate-login').style.display=tab==='login'?'block':'none';
+  document.getElementById('gate-signup').style.display=tab==='signup'?'block':'none';
+  document.querySelectorAll('.gate-tab').forEach((t,i)=>{t.classList.toggle('active',(tab==='login'&&i===0)||(tab==='signup'&&i===1));});
+}
+function gateLogin(){
+  const u=document.getElementById('gate-username').value.trim();
+  const p=document.getElementById('gate-password').value;
+  const chk=document.getElementById('gate-terms-login').checked;
+  if(!u||!p){showToast('Please fill all fields','error');return;}
+  if(!chk){showToast('Please accept Terms & Conditions','error');return;}
+  const user={name:u,username:u,joined:new Date().toLocaleDateString()};
+  localStorage.setItem('geoUser',JSON.stringify(user));
+  document.getElementById('block-overlay').classList.remove('active');
+  updateHeaderAuth(user);showToast('Welcome, '+u+'! 🎉');
+}
+function gateSignup(){
+  const n=document.getElementById('gate-name').value.trim();
+  const e=document.getElementById('gate-email').value.trim();
+  const p=document.getElementById('gate-pass2').value;
+  const chk=document.getElementById('gate-terms-signup').checked;
+  if(!n||!e||!p){showToast('Please fill all fields','error');return;}
+  if(p.length<6){showToast('Password must be at least 6 characters','error');return;}
+  if(!chk){showToast('Please accept Terms & Conditions','error');return;}
+  const user={name:n,username:n,email:e,joined:new Date().toLocaleDateString()};
+  localStorage.setItem('geoUser',JSON.stringify(user));
+  document.getElementById('block-overlay').classList.remove('active');
+  updateHeaderAuth(user);showToast('Account created! Welcome, '+n+' 🎉');
+}
+
+// ===== AUTH MODAL =====
+function switchAuthTab(tab){
+  document.getElementById('auth-login').style.display=tab==='login'?'block':'none';
+  document.getElementById('auth-signup').style.display=tab==='signup'?'block':'none';
+  document.getElementById('auth-tab-login').classList.toggle('active',tab==='login');
+  document.getElementById('auth-tab-signup').classList.toggle('active',tab==='signup');
+}
+function doLogin(){
+  const u=document.getElementById('auth-username').value.trim();
+  if(!u){showToast('Enter a username','error');return;}
+  const user={name:u,username:u,joined:new Date().toLocaleDateString()};
+  localStorage.setItem('geoUser',JSON.stringify(user));
+  closeModal('auth-modal');updateHeaderAuth(user);showToast('Welcome back, '+u+'!');
+}
+function doSignup(){
+  const n=document.getElementById('auth-name').value.trim();
+  const e=document.getElementById('auth-email').value.trim();
+  const p=document.getElementById('auth-pass').value;
+  const chk=document.getElementById('auth-terms-check').checked;
+  if(!n||!e||!p){showToast('Fill all fields','error');return;}
+  if(!chk){showToast('Please accept Terms & Conditions','error');return;}
+  if(p.length<6){showToast('Password too short (min 6)','error');return;}
+  const user={name:n,username:n,email:e,joined:new Date().toLocaleDateString()};
+  localStorage.setItem('geoUser',JSON.stringify(user));
+  closeModal('auth-modal');updateHeaderAuth(user);showToast('Account created! Welcome, '+n+' 🎉');
+}
+function doLogout(){
+  localStorage.removeItem('geoUser');
+  closeModal('profile-modal');
+  document.getElementById('header-auth-area').innerHTML='<a href="#" class="login-btn" onclick="openModal(\'auth-modal\');return false;"><i class="fas fa-user"></i> Login / Sign Up</a>';
+  showToast('Logged out. See you soon!');
+  setTimeout(()=>{document.getElementById('block-overlay').classList.add('active');},1200);
+}
+function confirmDelete(){closeModal('profile-modal');openModal('delete-modal');}
+function doDeleteAccount(){
+  localStorage.removeItem('geoUser');localStorage.removeItem('geoHighScore');
+  closeModal('delete-modal');
+  document.getElementById('header-auth-area').innerHTML='<a href="#" class="login-btn" onclick="openModal(\'auth-modal\');return false;"><i class="fas fa-user"></i> Login / Sign Up</a>';
+  showToast('Account deleted. All data removed.','error');
+  setTimeout(()=>{document.getElementById('block-overlay').classList.add('active');},1200);
+}
+function updateHeaderAuth(user){
+  const area=document.getElementById('header-auth-area');
+  const letter=(user.name||'U')[0].toUpperCase();
+  area.innerHTML='<div class="user-menu"><button class="user-avatar-btn" onclick="openProfile()"><span style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#4ade80);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">'+letter+'</span>'+user.name+'</button><div class="user-dropdown"><button onclick="openProfile()"><i class="fas fa-user"></i> My Profile</button><button onclick="switchPage(\'quiz\')"><i class="fas fa-gamepad"></i> Take Quiz</button><button class="danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button></div></div>';
+}
+function openProfile(){
+  const user=JSON.parse(localStorage.getItem('geoUser')||'null');
+  if(!user)return;
+  document.getElementById('profile-display-name').textContent=user.name||'User';
+  document.getElementById('profile-display-email').textContent=user.email||'No email saved';
+  document.getElementById('profile-avatar-letter').textContent=(user.name||'U')[0].toUpperCase();
+  document.getElementById('profile-since').textContent=user.joined||'Recently';
+  openModal('profile-modal');
+}
+
+// ===== MODALS =====
+function openModal(id){document.getElementById(id).classList.add('active');}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id);});});
+
+// ===== TOAST =====
+function showToast(msg,type='success'){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className='toast'+(type==='error'?' error':'');
+  t.innerHTML='<i class="fas fa-'+(type==='success'?'check-circle':'exclamation-circle')+'"></i> <span>'+msg+'</span>';
+  c.appendChild(t);
+  setTimeout(()=>t.classList.add('show'),80);
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),350);},3200);
+}
+
+// ===== RATING =====
+let currentRating=0;
+const ratingLabels=['','Poor 😞','Fair 😐','Good 😊','Great 😃','Excellent 🌟'];
+function setRating(val){
+  currentRating=val;
+  document.getElementById('rating-val-input').value=val+' stars — '+ratingLabels[val];
+  document.getElementById('rating-label').textContent=ratingLabels[val];
+  document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('active',i<val));
+}
+function validateRating(){
+  if(!currentRating){showToast('Please select a star rating','error');return false;}
+  showToast('Thank you for your rating! ⭐ Sending to Reinhard...');
+  return true;
+}
+
+// ===== QUIZ =====
+const allQuestions=[
+{q:"Which process is responsible for the formation of the Himalayas?",opts:["Exogenic erosion","Endogenic plate collision","Volcanic deposition","Coastal wave action"],a:1,exp:"The Himalayas were formed by endogenic forces — specifically the convergent collision of the Indian and Eurasian tectonic plates beginning ~50 million years ago."},
+{q:"The Brahmaputra river in Assam exhibits which channel pattern?",opts:["Meandering","Dendritic","Braided","Radial"],a:2,exp:"The Brahmaputra has a braided channel pattern due to its high sediment load from the Himalayas and frequent flooding, creating multiple channels separated by sandbars."},
+{q:"Which landform is a crescent-shaped sand dune formed by wind?",opts:["Yardang","Cirque","Barchan","Ox-bow lake"],a:2,exp:"A barchan is a crescent-shaped sand dune formed by consistent wind direction depositing sand in arid environments."},
+{q:"The core of the Earth is primarily composed of:",opts:["Silica and Magnesium","Iron and Nickel","Aluminum and Silicon","Calcium and Carbon"],a:1,exp:"Earth's core is composed mainly of iron (Fe) and nickel (Ni). The inner core is solid and the outer core is liquid, generating Earth's magnetic field."},
+{q:"Kaziranga National Park is located in:",opts:["Mikir Hills","Brahmaputra Floodplains","Barail Range","Patkai Range"],a:1,exp:"Kaziranga National Park is situated in the floodplains of the Brahmaputra river, between the Karbi Anglong Hills and the river, in Assam."},
+{q:"U-shaped valleys are formed by which agent?",opts:["River water","Wind","Glacier","Ocean waves"],a:2,exp:"Glaciers carve U-shaped valleys because they erode all sides of the valley floor and walls uniformly, unlike rivers which create V-shaped valleys."},
+{q:"A cirque in glacial geomorphology is:",opts:["A flat-topped hill","A bowl-shaped hollow at a glacier's head","A glacial deposit ridge","A sharp glacial ridge"],a:1,exp:"A cirque is an amphitheatre-shaped hollow carved at the head of a glaciated valley by glacial erosion and freeze-thaw weathering."},
+{q:"Assam is located in which seismic zone?",opts:["Zone I","Zone III","Zone IV","Zone V"],a:3,exp:"Assam falls under Seismic Zone V — the highest risk seismic zone in India, due to its proximity to the Indo-Eurasian plate collision zone."},
+{q:"Stalactites and stalagmites are features of which topography?",opts:["Aeolian","Glacial","Karst","Fluvial"],a:2,exp:"Stalactites (hanging from ceiling) and stalagmites (rising from floor) are karst cave features formed by calcium carbonate deposition from dripping water."},
+{q:"Continental drift was proposed by:",opts:["Charles Darwin","Alfred Wegener","James Hutton","Arthur Holmes"],a:1,exp:"Alfred Wegener proposed the Continental Drift theory in 1912, suggesting all continents were once part of a supercontinent called Pangaea."},
+{q:"The Deccan Plateau was formed by:",opts:["Glaciation","Flood basalt volcanism","River deposition","Wind erosion"],a:1,exp:"The Deccan Traps are a massive flood basalt volcanic province formed ~66 million years ago, covering about 500,000 sq km of central India."},
+{q:"What type of landform is formed at a river's mouth?",opts:["Cirque","Delta","Moraine","Yardang"],a:1,exp:"A delta is a fan-shaped landform of deposited sediment at the mouth of a river where it flows into a slower body of water."},
+{q:"Which layer of Earth generates the magnetic field?",opts:["Inner core","Mantle","Outer core","Crust"],a:2,exp:"Earth's magnetic field is generated by the movement of liquid iron in the outer core through a process called the geodynamo."},
+{q:"Mass wasting refers to:",opts:["Erosion by wind","Downslope movement of material under gravity","Transportation by rivers","Wave erosion of coasts"],a:1,exp:"Mass wasting (mass movement) is the downslope movement of rock, soil, and debris directly under the influence of gravity — includes landslides, rockfalls, and soil creep."},
+{q:"The Brahmaputra originates in:",opts:["Arunachal Pradesh","Tibet near Chemayungdung glacier","Sikkim","Nepal"],a:1,exp:"The Brahmaputra originates as the Yarlung Tsangpo in southern Tibet, near the Chemayungdung glacier and Lake Mansarovar, before entering India through Arunachal Pradesh."},
+{q:"An ox-bow lake is formed by:",opts:["Glacial melting","River meander cutoff","Wind erosion","Coastal deposition"],a:1,exp:"When a river meander is cut off from the main channel, the isolated crescent-shaped water body becomes an ox-bow lake."},
+{q:"Fold mountains are formed at which boundary?",opts:["Divergent","Transform","Convergent","Passive margin"],a:2,exp:"Fold mountains like the Himalayas and Andes form at convergent plate boundaries where compressional forces fold and uplift sedimentary rock layers."},
+{q:"Which exogenic process dominates hot, humid tropical climates?",opts:["Physical (mechanical) weathering","Chemical weathering","Frost action","Wind abrasion"],a:1,exp:"Chemical weathering dominates in hot, humid climates because heat and abundant moisture accelerate chemical reactions that break down rock minerals."},
+{q:"What is isostasy?",opts:["Ocean current movement","Gravitational equilibrium between crust and mantle","Seismic wave propagation","Volcanic eruption cycle"],a:1,exp:"Isostasy refers to the gravitational equilibrium between Earth's lithosphere floating on the asthenosphere — thicker, lighter continental crust floats higher than thin, denser oceanic crust."},
+{q:"Sea arches and sea stacks are examples of:",opts:["Fluvial landforms","Glacial landforms","Coastal landforms","Aeolian landforms"],a:2,exp:"Sea arches form when waves erode through a headland promontory. When the arch roof collapses, an isolated column called a sea stack remains."},
+{q:"The Patkai Hills on Assam's eastern border are part of:",opts:["Eastern Ghats","Indo-Burma ranges","Siwalik Range","Vindhya Range"],a:1,exp:"The Patkai Hills are part of the Indo-Burma ranges on the India-Myanmar border, formed by the tectonic collision between the Indian and Asian plates."},
+{q:"What is a floodplain?",opts:["A high plateau near rivers","Flat land adjacent to a river formed by flood deposits","A delta landform","A coastal sand bar"],a:1,exp:"A floodplain is the flat land adjacent to a river, formed by regular deposition of alluvium (silt) during flood events. The Brahmaputra Valley is a classic example."},
+{q:"Moraines are deposits created by:",opts:["Rivers","Wind","Glaciers","Volcanoes"],a:2,exp:"Moraines are accumulations of unsorted rock debris (till) deposited by glaciers — classified as terminal (end), lateral (sides), medial (center), or ground moraines."},
+{q:"Which type of drainage pattern does the Brahmaputra exhibit?",opts:["Dendritic","Trellis","Braided","Annular"],a:2,exp:"The Brahmaputra has a braided drainage pattern — multiple interwoven channels separated by sandbars — due to high sediment load and seasonal flooding."},
+{q:"What is denudation?",opts:["Building up of landforms","Collective wearing down of surface by weathering and erosion","Underground water movement","Volcanic uplift of land"],a:1,exp:"Denudation is the collective term for all processes that lower the surface relief of landforms — including weathering, mass movement, erosion, and transportation of material."},
+{q:"The Sundarbans delta is formed by which rivers?",opts:["Ganga and Yamuna","Ganges and Brahmaputra","Indus and Jhelum","Mahanadi and Godavari"],a:1,exp:"The Sundarbans is the world's largest mangrove delta, formed at the mouth of the Ganges-Brahmaputra-Meghna river system where it meets the Bay of Bengal."},
+{q:"What is the rock cycle?",opts:["The process of mountain formation","Continuous transformation between igneous, sedimentary, and metamorphic rocks","Ocean floor spreading","Atmospheric weathering of rocks"],a:1,exp:"The rock cycle describes the continuous natural transformation of rocks: magma cools to igneous rocks; these weather into sediments that compact into sedimentary rocks; heat and pressure create metamorphic rocks; melting restarts the cycle."},
+{q:"Soil creep is characterized by:",opts:["Very rapid downslope movement","Imperceptibly slow downslope soil movement","Underground water movement","Wind transport of soil"],a:1,exp:"Soil creep is the slowest form of mass movement — typically 0.5-10 cm per year. Evidence includes tilted fence posts, curved tree trunks, and terracettes on hillslopes."},
+{q:"What is chemical weathering by carbonation?",opts:["Iron minerals oxidizing into rust","Limestone dissolved by carbonic acid","Rock mechanically breaking by frost","Root action splitting rocks"],a:1,exp:"Carbonation occurs when rainwater combines with CO2 to form weak carbonic acid (H2CO3), which dissolves calcium carbonate in limestone — creating karst features like caves and sinkholes."},
+{q:"The Shillong Plateau is composed of which type of rock?",opts:["Young sedimentary rocks","Archaean crystalline rocks","Volcanic basalt","Coral limestone"],a:1,exp:"The Shillong Plateau (Meghalaya) is composed of ancient Archaean crystalline rocks (mainly gneiss and granite) over 2 billion years old — among the oldest rock formations in South Asia."},
+{q:"Aeolian landforms are created by:",opts:["River action","Wind action","Glacial action","Wave action"],a:1,exp:"Aeolian landforms are created by wind action. Erosional forms include Yardangs and Deflation hollows; depositional forms include Sand dunes, Barchans, and Loess deposits."},
+];
+
+let quizQs=[],curQ=0,qScore=0,answered=false;
+function startQuiz(){
+  const shuffled=[...allQuestions].sort(()=>Math.random()-0.5);
+  quizQs=shuffled.slice(0,10);
+  curQ=0;qScore=0;answered=false;
+  document.getElementById('quiz-start').style.display='none';
+  document.getElementById('quiz-result').style.display='none';
+  document.getElementById('quiz-game').style.display='block';
+  loadQ();
+}
+function loadQ(){
+  answered=false;
+  const q=quizQs[curQ];
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-count').textContent='Question '+(curQ+1)+'/10';
+  document.getElementById('q-score').textContent='Score: '+qScore;
+  document.getElementById('q-bar').style.width=(((curQ+1)/10)*100)+'%';
+  document.getElementById('q-explanation').style.display='none';
+  const opts=document.getElementById('q-options');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-btn';
+    btn.textContent=String.fromCharCode(65+i)+'. '+o;
+    btn.onclick=()=>checkQ(i,btn,q.a,q.exp);
+    opts.appendChild(btn);
+  });
+}
+function checkQ(idx,btn,correct,exp){
+  if(answered)return;
+  answered=true;
+  const btns=document.querySelectorAll('.quiz-btn');
+  if(idx===correct){btn.classList.add('correct');qScore++;showToast('Correct! ✅');}
+  else{btn.classList.add('wrong');btns[correct].classList.add('correct');showToast('Incorrect ❌','error');}
+  const expEl=document.getElementById('q-explanation');
+  expEl.textContent='💡 '+exp;expEl.style.display='block';
+  curQ++;
+  setTimeout(()=>{
+    if(curQ<10)loadQ();
+    else{
+      document.getElementById('quiz-game').style.display='none';
+      document.getElementById('quiz-result').style.display='block';
+      document.getElementById('final-score').textContent=qScore;
+      const hi=parseInt(localStorage.getItem('geoHighScore')||0);
+      if(qScore>hi)localStorage.setItem('geoHighScore',qScore);
+      document.getElementById('high-score-display')&&(document.getElementById('high-score-display').textContent=Math.max(qScore,hi));
+      const msgs=['Keep studying! You\'ll do better next time! 📚','Fair effort! Review the explanations. 📖','Good work! Solid Geography knowledge! 🌍','Excellent! You are a Geography star! ⭐','Perfect score! You are a Geomorphology expert! 🏆'];
+      const si=qScore<=2?0:qScore<=4?1:qScore<=6?2:qScore<=8?3:4;
+      document.getElementById('score-msg').textContent=msgs[si];
+      document.getElementById('result-emoji').textContent=['😅','📚','🌍','🎉','🏆'][si];
+    }
+  },1500);
+}
+
+// ===== ASK AI =====
+const aiSys='You are GeoBot, an expert AI assistant for the GeoMorph Geography Department portal of Raha College, Nagaon, Assam. You specialize in Geomorphology, Assam physical geography, the Brahmaputra river, plate tectonics, and landforms. Developer: Reinhard son Sangma (reinsangma@gmail.com, +91 7086941967). Be helpful, educational, and friendly. Keep responses concise but thorough.';
+let aiHistory=[];
+function quickAsk(text){document.getElementById('ai-input').value=text;sendAI();}
+async function sendAI(){
+  const inp=document.getElementById('ai-input');
+  const msg=inp.value.trim();if(!msg)return;inp.value='';
+  appendAIMsg(msg,'user');
+  const typing=appendAIMsg('GeoBot is thinking...','bot');
+  typing.style.fontStyle='italic';typing.style.color='#6b7280';
+  aiHistory.push({role:'user',content:msg});
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,system:aiSys,messages:aiHistory.slice(-10)})
+    });
+    const data=await res.json();
+    const reply=data.content?data.content.map(b=>b.text||'').join(''):'Sorry, I could not connect. Please try again.';
+    typing.remove();appendAIMsg(reply,'bot');
+    aiHistory.push({role:'assistant',content:reply});
+  }catch(e){typing.remove();appendAIMsg('⚠️ Connection issue. Please check your internet and try again.','bot');}
+}
+function appendAIMsg(text,type){
+  const msgs=document.getElementById('ai-chat-messages');
+  const div=document.createElement('div');
+  div.className='ai-msg '+type;div.textContent=text;
+  msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;return div;
+}
+
+// ===== THREE.JS EARTH =====
+(function initEarth(){
+  const container=document.getElementById('earth-container');
+  if(!container||!window.THREE)return;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(45,container.offsetWidth/container.offsetHeight,0.1,1000);
+  camera.position.z=2.6;
+  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+  renderer.setSize(container.offsetWidth,container.offsetHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  container.appendChild(renderer.domElement);
+  const controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=0.05;controls.enableZoom=false;
+  const earthGroup=new THREE.Group();scene.add(earthGroup);
+  const loader=new THREE.TextureLoader();
+  const earthMesh=new THREE.Mesh(new THREE.SphereGeometry(1,64,64),new THREE.MeshPhongMaterial({map:loader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Solarsystemscope_texture_2k_earth_daymap.jpg/1024px-Solarsystemscope_texture_2k_earth_daymap.jpg'),specular:new THREE.Color('grey'),shininess:10}));
+  earthGroup.add(earthMesh);
+  const cloudMesh=new THREE.Mesh(new THREE.SphereGeometry(1.02,64,64),new THREE.MeshPhongMaterial({map:loader.load('https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Solarsystemscope_texture_2k_earth_clouds.jpg/1024px-Solarsystemscope_texture_2k_earth_clouds.jpg'),transparent:true,opacity:0.75}));
+  earthGroup.add(cloudMesh);
+  scene.add(new THREE.AmbientLight(0xffffff,0.3));
+  const sun=new THREE.DirectionalLight(0xffffff,1.2);sun.position.set(5,3,5);scene.add(sun);
+  (function animate(){requestAnimationFrame(animate);earthMesh.rotation.y+=0.002;cloudMesh.rotation.y+=0.0025;controls.update();renderer.render(scene,camera);})();
+  window.addEventListener('resize',()=>{camera.aspect=container.offsetWidth/container.offsetHeight;camera.updateProjectionMatrix();renderer.setSize(container.offsetWidth,container.offsetHeight);});
+})();
+
+// ===== ON LOAD =====
+window.addEventListener('load',()=>{
+  const u=localStorage.getItem('geoUser');
+  if(u){const user=JSON.parse(u);updateHeaderAuth(user);showToast('Welcome back, '+user.name+'! 🌍');}
+  const hs=localStorage.getItem('geoHighScore');
+  const hsd=document.getElementById('high-score-display');
+  if(hsd)hsd.textContent=hs||0;
+});
+</script>
+</body>
+</html>
